@@ -1,0 +1,60 @@
+*zeroshot.txt*  Instant AI text rewriting inside Neovim across 996 lenses
+
+==============================================================================
+CONTENTS                                                   *zeroshot-contents*
+
+  1. Introduction ......................................... |zeroshot-intro|
+  2. Commands ............................................. |zeroshot-commands|
+  3. Configuration ........................................ |zeroshot-config|
+  4. Health Check ......................................... |zeroshot-health|
+
+==============================================================================
+1. INTRODUCTION                                               *zeroshot-intro*
+
+zeroshot.nvim connects Neovim directly to the Zero Shot CLI (`zs.mjs`,
+https://zeroshot.now) for in-place rewriting of visual selections, comments,
+docs, commit messages, and markdown across 996 specialized lenses.
+
+Supports both Zero Shot cloud (50 free transforms via `zs login`) and 100%
+offline Ollama mode (`local_mode = true`).
+
+==============================================================================
+2. COMMANDS                                                *zeroshot-commands*
+
+:[range]ZeroShot [lens]                                           *:ZeroShot*
+    Rewrite the selected lines (or current line) in-place using [lens]
+    (defaults to `config.lens`, e.g. `polish`).
+
+:[range]ZeroShotAsk [instruction]                              *:ZeroShotAsk*
+    Rewrite the selected lines using a one-shot natural language instruction.
+
+:[range]ZeroShotLenses                                      *:ZeroShotLenses*
+    Open the 996-lens picker (Telescope -> fzf-lua -> vim.ui.select). When
+    called with a visual selection, immediately rewrites with the chosen lens.
+
+:[range]ZeroShotSuggest                                    *:ZeroShotSuggest*
+    Ask Zero Shot to recommend the best lenses for the selected text.
+
+==============================================================================
+3. CONFIGURATION                                             *zeroshot-config*
+
+>lua
+  require("zeroshot").setup({
+    lens = "polish",
+    local_mode = false,
+    model = nil,
+    voice = nil,
+    picker = "auto", -- "auto" | "telescope" | "fzf-lua" | "select"
+    keymap = "<leader>zs",
+    picker_keymap = "<leader>zl",
+    suggest_keymap = "<leader>zS",
+  })
+<
+
+==============================================================================
+4. HEALTH CHECK                                              *zeroshot-health*
+
+Run `:checkhealth zeroshot` to verify Neovim version, `zs`/Node.js bootstrap,
+picker integrations, and Ollama settings.
+
+vim:tw=78:ts=8:ft=help:norl:
