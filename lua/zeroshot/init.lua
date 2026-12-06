@@ -193,6 +193,7 @@ function M.rewrite_range(bufnr, line1, line2, opts)
 
   local full_cmd = vim.list_extend(vim.deepcopy(base_cmd), M.build_args(opts))
   local label = opts.instruction and "custom instruction" or (opts.lens or M.config.lens)
+  local initial_tick = vim.api.nvim_buf_get_changedtick(bufnr)
   vim.notify("[zeroshot] Rewriting with '" .. label .. "'...", vim.log.levels.INFO)
 
   run_async(full_cmd, input_text, function(code, stdout, stderr)
@@ -209,6 +210,10 @@ function M.rewrite_range(bufnr, line1, line2, opts)
     end
 
     if not vim.api.nvim_buf_is_valid(bufnr) then
+      return
+    end
+    if vim.api.nvim_buf_get_changedtick(bufnr) ~= initial_tick then
+      vim.notify("[zeroshot] Buffer changed while rewrite was in flight; skipped overwrite to avoid corrupting lines.", vim.log.levels.WARN)
       return
     end
 
